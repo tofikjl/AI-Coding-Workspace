@@ -2,7 +2,8 @@
 
 ## 1. نظرة عامة والنتائج الأولية (Initial Findings)
 - **اسم التطبيق:** Truecaller (من ملفات XAPK في `input/app/xapk`).
-- **الملفات المستهدفة:** `base.apk` وملفات الانقسام (splits: `split_0.apk`, `split_1.apk`, `split_2.apk`).
+- **الملفات المستهدفة:** `base.apk` وملفات الانقسام (`split_0.apk` لمعمارية `armeabi-v7a`, `split_1.apk` لكثافة الشاشة `xhdpi`, و `split_2.apk` لنموذج `insights_category_model`).
+- **ملاحظات البنية والحزمة:** لا يوجد ملف `manifest.json` في الحزمة، كما لا توجد انقسامات للغات (Language splits) أو انقسامات لمعمارية `arm64-v8a`.
 - **الملفات المؤقتة المستخدَمة:** تم رصد وجود ملفات مستخرجة مسبقاً في `/tmp/nsc2/base/` (مثل `AndroidManifest.xml` وملفات DEX) والتي سيتم إعادة استخدامها لتقليل الوقت والاعتماد على الملفات المؤقتة المتوفرة.
 - **هدف التحليل:** دراسة تحليلية ثابتة بحتة (Study-only static analysis) دون تعديل أو إعادة حزم التطبيق، مع توثيق الصلاحيات، الهيكلية، التوقيع، والمكونات البرمجية.
 
@@ -46,7 +47,7 @@
 - `android.permission.SYSTEM_ALERT_WINDOW` (العرض فوق التطبيقات الأخرى / نافذة المتصل المنبثقة Caller ID)
 
 ## 6. مكتبات الأكواد الأصلية حسب بنية المعالج (Native Libraries per ABI)
-من خلال فحص ملفات الانقسام (Splits) مثل `split_0.apk`، تم رصد المكتبات الأصلية (`.so`) المضمنة (مثلاً لمعمارية `armeabi-v7a` و `arm64-v8a` عبر الحزم المقسمة):
+من خلال فحص ملفات الانقسام (Splits) مثل `split_0.apk` (الذي يحتوي حصرياً على معمارية `armeabi-v7a` مع عدم وجود انقسام لمعمارية `arm64-v8a` أو انقسامات للغات، وعدم وجود ملف `manifest.json` في الحزمة)، تم رصد المكتبات الأصلية (`.so`) المضمنة:
 - **Agora RTC & Media SDK:** `libagora-rtc-sdk.so`, `libagora-ffmpeg.so`, `libagora-fdkaac.so`, `libagora-soundtouch.so` (مكالمات الصوت والفيديو الجماعية).
 - **Cronet Network Stack:** `libcronet.151.0.7922.83.so` (محرك الشبكات المبني على Chromium).
 - **TensorFlow Lite:** `libtensorflowlite_jni.so` (تشغيل نماذج التعلم الآلي محلياً، مدعومة بنموذج التصنيف `category_model_1.tflite` في `split_2.apk`).
@@ -55,7 +56,7 @@
 
 ## 7. كومة الشبكات والهيكلية العامة (Network Stack & Architecture)
 - **كومة الشبكات (Network Stack):** يعتمد التطبيق على مكتبة **Cronet** التابعة لـ Chromium لتنفيذ طلبات شبكية عالية الأداء وآمنة (HTTP/2 و QUIC)، إضافة إلى بروتوكولات REST APIs التقليدية، دعم WebSockets، ودفوعات HLS للبث والوسائط.
-- **الهيكلية العامة (Overall Architecture):** تطبيق أندرويد قياسي مقسم (App Bundle / XAPK) يتألف من `base.apk` يحتوي على 11 ملف DEX رئيسي تدير منطق التطبيق البرمجي والمكتبات التابعة، مدعوماً بملفات انقسام للخصائص والموارد والنماذج الذكية (TensorFlow Lite)، ويتبنى معمارية مكونات أندرويد الحديثة (MVVM, Jetpack Compose, Dagger/Hilt, Room DB).
+- **الهيكلية العامة (Overall Architecture):** تطبيق أندرويد قياسي مقسم (App Bundle / XAPK) يتألف من `base.apk` يحتوي على 11 ملف DEX رئيسي تدير منطق التطبيق البرمجي والمكتبات التابعة، مدعوماً بملفات انقسام (`split_0.apk` لمعمارية `armeabi-v7a`, `split_1.apk` لكثافة الشاشة `xhdpi`, و `split_2.apk` لنموذج `insights_category_model`) مع غياب تام لملفات `manifest.json` وانقسامات اللغات أو معمارية `arm64-v8a`، ويتبنى معمارية مكونات أندرويد الحديثة (MVVM, Jetpack Compose, Dagger/Hilt, Room DB).
 
 ---
 *تم إكمال التحليل الثابت الشامل وتحديث التقرير بجميع التفاصيل المطلوبة بدقة.*
