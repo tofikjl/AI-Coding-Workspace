@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src ="omsdk-v1_5_2.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>VAST Ad</title>
+    <script src ="mraid.js"></script>
+
+    <style>
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #actContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            color: black;
+            object-fit: cover;
+            overflow:hidden;
+        }
+
+        #endCardImg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: none;
+        }
+
+        #skipAdButton {
+            position: fixed;
+            top: 8px;
+            right: 8px;
+            color: white;
+            padding: 10px; /* Increased padding for better circular appearance */
+            cursor: pointer;
+            border: 3px solid white;
+            border-radius: 50%; /* This makes it perfectly circular */
+            width: 20px; /* Set width to make sure it’s a consistent circle */
+            height: 20px; /* Set height to match the width */
+            text-align: center; /* Align the text in the center */
+            line-height: 20px; /* Adjust this value based on text size */
+            z-index: 1000;
+            font-size: 20px; /* Adjust the font size so the number fits */
+        }
+
+    </style>
+</head>
+<body>
+
+<div id="actContainer" >
+    <div id="skipAdButton"> <span id="timer"></span></div>
+    <div id="endCardImg" >
+        ENTER_IMG_SRC
+    </div>
+
+</div>
+</body>
+
+<script src="script_static.js"></script>
+
+</html>

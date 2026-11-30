@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src ="omsdk-v1_5_2.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 user-scalable=no">
+    <title>VAST Ad</title>
+    <script>window.__adSessionToken = "SESSION_TOKEN";</script>
+
+    <style>
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #videoContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            color: black;
+            object-fit: cover;
+            overflow:hidden;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #privacyImage {
+            position: fixed;
+            z-index: 100;
+        }
+        #endCardImg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="videoContainer" >
+    <img id="privacyImage" src="PRIVACY_IMG" style="position: fixed; bottom: 15px; left: 15px; height:15px ; width:15px ;"  onerror="this.style.display='none'" alt=""/>
+
+    <CompType id="endCardImg" src="END_CARD_IMG" alt="" />
+
+</div>
+</body>
+
+<script src="script_ec.js"></script>
+
+</html>

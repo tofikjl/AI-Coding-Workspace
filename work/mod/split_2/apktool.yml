@@ -1,0 +1,18 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: split_2.apk
+compressionType: false
+doNotCompress:
+- classes.dex
+- resources.arsc
+- assets/category_model_1_0.tflite
+isFrameworkApk: false
+packageInfo: null
+sdkInfo:
+  minSdkVersion: '23'
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  stamp-cert-sha256: '8'
+usesFramework: null
+version: 2.7.0-dirty
+versionInfo: null

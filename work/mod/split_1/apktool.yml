@@ -1,0 +1,17 @@
+!!brut.androlib.meta.MetaInfo
+apkFileName: split_1.apk
+compressionType: false
+doNotCompress:
+- resources.arsc
+- webp
+- png
+isFrameworkApk: false
+packageInfo: null
+sdkInfo: null
+sharedLibrary: false
+sparseResources: false
+unknownFiles:
+  stamp-cert-sha256: '8'
+usesFramework: null
+version: 2.7.0-dirty
+versionInfo: null
