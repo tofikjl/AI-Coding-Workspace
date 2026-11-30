@@ -1,2 +1,7 @@
 input/
 input/
+
+*.apk
+out/final/
+out/*.zip
+out/*.tgz

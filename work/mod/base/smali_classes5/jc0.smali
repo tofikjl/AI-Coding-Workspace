@@ -1,0 +1,59 @@
+.class public final Ljc0;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# instance fields
+.field public final a:Lch30;
+
+.field public final b:Lsiz;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 3
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    const/4 v0, 0x1
+
+    .line 5
+    sget-object v1, Lnz6;->c:Lnz6;
+
+    .line 6
+    .line 7
+    const/4 v2, 0x0
+
+    .line 8
+    invoke-static {v2, v0, v1, v0}, Lyx60;->B(IILnz6;I)Lch30;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object v0
+
+    .line 12
+    iput-object v0, p0, Ljc0;->a:Lch30;
+
+    .line 13
+    .line 14
+    invoke-static {v0}, Lhn80;->k(Lz9t;)Lsiz;
+
+    .line 15
+    .line 16
+    .line 17
+    move-result-object v0
+
+    .line 18
+    iput-object v0, p0, Ljc0;->b:Lsiz;
+
+    .line 19
+    .line 20
+    return-void
+    .line 21
+    .line 22
+.end method

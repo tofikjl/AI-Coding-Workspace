@@ -1,0 +1,56 @@
+.class public final synthetic Lt3b0;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# instance fields
+.field public final synthetic b:B
+
+.field public final synthetic c:Lcom/inmobi/media/bf;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/inmobi/media/bf;B)V
+    .locals 0
+
+    .line 1
+    iput-byte p2, p0, Lt3b0;->b:B
+
+    iput-object p1, p0, Lt3b0;->c:Lcom/inmobi/media/bf;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onClick(Landroid/view/View;)V
+    .locals 1
+
+    .line 1
+    iget-byte v0, p0, Lt3b0;->b:B
+
+    iget-object p0, p0, Lt3b0;->c:Lcom/inmobi/media/bf;
+
+    packed-switch v0, :pswitch_data_0
+
+    invoke-static {p0, p1}, Lcom/inmobi/media/bf;->b(Lcom/inmobi/media/bf;Landroid/view/View;)V
+
+    return-void
+
+    :pswitch_0
+    invoke-static {p0, p1}, Lcom/inmobi/media/bf;->a(Lcom/inmobi/media/bf;Landroid/view/View;)V
+
+    return-void
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method

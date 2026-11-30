@@ -1,0 +1,41 @@
+.class public abstract Lghh;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static final a:Lehh;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    .line 1
+    new-instance v0, Lehh;
+
+    .line 2
+    .line 3
+    sget-object v1, Lcom/truecaller/themes/utils/StatusBarStyle;->AUTO:Lcom/truecaller/themes/utils/StatusBarStyle;
+
+    .line 4
+    .line 5
+    invoke-direct {v0, v1}, Lehh;-><init>(Lcom/truecaller/themes/utils/StatusBarStyle;)V
+
+    .line 6
+    .line 7
+    .line 8
+    sput-object v0, Lghh;->a:Lehh;
+
+    .line 9
+    .line 10
+    return-void
+    .line 11
+    .line 12
+    .line 13
+    .line 14
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+.end method

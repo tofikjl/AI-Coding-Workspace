@@ -1,0 +1,3 @@
+.class public interface abstract Lev6;
+.super Ljava/lang/Object;
+.source "SourceFile"

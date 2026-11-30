@@ -1,0 +1,458 @@
+.class public final Lgatewayprotocol/v1/AdViewerRequestKtKt;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0018\u0002\n\u0002\u0008\u0004\u001a\'\u0010\u0007\u001a\u00020\u00042\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00020\u0000H\u0087\u0008\u00f8\u0001\u0000\u00a2\u0006\u0004\u0008\u0005\u0010\u0006\u001a+\u0010\u0008\u001a\u00020\u0004*\u00020\u00042\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00020\u0000H\u0086\u0008\u00f8\u0001\u0000\u00a2\u0006\u0004\u0008\u0008\u0010\t\"\u0017\u0010\u000e\u001a\u0004\u0018\u00010\u000b*\u00020\n8F\u00a2\u0006\u0006\u001a\u0004\u0008\u000c\u0010\r\"\u0017\u0010\u0012\u001a\u0004\u0018\u00010\u000f*\u00020\n8F\u00a2\u0006\u0006\u001a\u0004\u0008\u0010\u0010\u0011\"\u0017\u0010\u0016\u001a\u0004\u0018\u00010\u0013*\u00020\n8F\u00a2\u0006\u0006\u001a\u0004\u0008\u0014\u0010\u0015\"\u0017\u0010\u001a\u001a\u0004\u0018\u00010\u0017*\u00020\n8F\u00a2\u0006\u0006\u001a\u0004\u0008\u0018\u0010\u0019\u0082\u0002\u0007\n\u0005\u0008\u009920\u0001\u00a8\u0006\u001b"
+    }
+    d2 = {
+        "Lkotlin/Function1;",
+        "Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;",
+        "",
+        "block",
+        "Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;",
+        "-initializeadViewerRequest",
+        "(Lkotlin/jvm/functions/Function1;)Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;",
+        "adViewerRequest",
+        "copy",
+        "(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;Lkotlin/jvm/functions/Function1;)Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;",
+        "Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;",
+        "Lgatewayprotocol/v1/SessionCountersOuterClass$SessionCounters;",
+        "getSessionCountersOrNull",
+        "(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/SessionCountersOuterClass$SessionCounters;",
+        "sessionCountersOrNull",
+        "Lgatewayprotocol/v1/StaticDeviceInfoOuterClass$StaticDeviceInfo;",
+        "getStaticDeviceInfoOrNull",
+        "(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/StaticDeviceInfoOuterClass$StaticDeviceInfo;",
+        "staticDeviceInfoOrNull",
+        "Lgatewayprotocol/v1/DynamicDeviceInfoOuterClass$DynamicDeviceInfo;",
+        "getDynamicDeviceInfoOrNull",
+        "(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/DynamicDeviceInfoOuterClass$DynamicDeviceInfo;",
+        "dynamicDeviceInfoOrNull",
+        "Lgatewayprotocol/v1/CampaignStateOuterClass$CampaignState;",
+        "getCampaignStateOrNull",
+        "(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/CampaignStateOuterClass$CampaignState;",
+        "campaignStateOrNull",
+        "unity-ads_defaultRelease"
+    }
+    k = 0x2
+    mv = {
+        0x2,
+        0x1,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# direct methods
+.method public static final -initializeadViewerRequest(Lkotlin/jvm/functions/Function1;)Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;
+    .locals 2
+    .param p0    # Lkotlin/jvm/functions/Function1;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lkotlin/jvm/functions/Function1<",
+            "-",
+            "Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;",
+            "Lkotlin/Unit;",
+            ">;)",
+            "Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    sget-object v0, Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;->Companion:Lgatewayprotocol/v1/AdViewerRequestKt$Dsl$Companion;
+
+    .line 5
+    .line 6
+    invoke-static {}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;->newBuilder()Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest$Builder;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object v1
+
+    .line 10
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 11
+    .line 12
+    .line 13
+    invoke-virtual {v0, v1}, Lgatewayprotocol/v1/AdViewerRequestKt$Dsl$Companion;->_create(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest$Builder;)Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-object v0
+
+    .line 17
+    invoke-interface {p0, v0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    .line 20
+    invoke-virtual {v0}, Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;->_build()Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;
+
+    .line 21
+    .line 22
+    .line 23
+    move-result-object p0
+
+    .line 24
+    return-object p0
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+.end method
+
+.method public static final copy(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;Lkotlin/jvm/functions/Function1;)Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;
+    .locals 1
+    .param p0    # Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .param p1    # Lkotlin/jvm/functions/Function1;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;",
+            "Lkotlin/jvm/functions/Function1<",
+            "-",
+            "Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;",
+            "Lkotlin/Unit;",
+            ">;)",
+            "Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 5
+    .line 6
+    .line 7
+    sget-object v0, Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;->Companion:Lgatewayprotocol/v1/AdViewerRequestKt$Dsl$Companion;
+
+    .line 8
+    .line 9
+    invoke-virtual {p0}, Lcom/google/protobuf/GeneratedMessageLite;->toBuilder()Lcom/google/protobuf/GeneratedMessageLite$Builder;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object p0
+
+    .line 13
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 14
+    .line 15
+    .line 16
+    check-cast p0, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest$Builder;
+
+    .line 17
+    .line 18
+    invoke-virtual {v0, p0}, Lgatewayprotocol/v1/AdViewerRequestKt$Dsl$Companion;->_create(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest$Builder;)Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;
+
+    .line 19
+    .line 20
+    .line 21
+    move-result-object p0
+
+    .line 22
+    invoke-interface {p1, p0}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 23
+    .line 24
+    .line 25
+    invoke-virtual {p0}, Lgatewayprotocol/v1/AdViewerRequestKt$Dsl;->_build()Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequest;
+
+    .line 26
+    .line 27
+    .line 28
+    move-result-object p0
+
+    .line 29
+    return-object p0
+    .line 30
+    .line 31
+    .line 32
+    .line 33
+    .line 34
+    .line 35
+    .line 36
+    .line 37
+    .line 38
+    .line 39
+    .line 40
+    .line 41
+    .line 42
+    .line 43
+    .line 44
+    .line 45
+    .line 46
+    .line 47
+    .line 48
+    .line 49
+    .line 50
+    .line 51
+    .line 52
+    .line 53
+    .line 54
+    .line 55
+.end method
+
+.method public static final getCampaignStateOrNull(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/CampaignStateOuterClass$CampaignState;
+    .locals 1
+    .param p0    # Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->hasCampaignState()Z
+
+    .line 5
+    .line 6
+    .line 7
+    move-result v0
+
+    .line 8
+    if-eqz v0, :cond_0
+
+    .line 9
+    .line 10
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->getCampaignState()Lgatewayprotocol/v1/CampaignStateOuterClass$CampaignState;
+
+    .line 11
+    .line 12
+    .line 13
+    move-result-object p0
+
+    .line 14
+    return-object p0
+
+    .line 15
+    :cond_0
+    const/4 p0, 0x0
+
+    .line 16
+    return-object p0
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+.end method
+
+.method public static final getDynamicDeviceInfoOrNull(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/DynamicDeviceInfoOuterClass$DynamicDeviceInfo;
+    .locals 1
+    .param p0    # Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->hasDynamicDeviceInfo()Z
+
+    .line 5
+    .line 6
+    .line 7
+    move-result v0
+
+    .line 8
+    if-eqz v0, :cond_0
+
+    .line 9
+    .line 10
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->getDynamicDeviceInfo()Lgatewayprotocol/v1/DynamicDeviceInfoOuterClass$DynamicDeviceInfo;
+
+    .line 11
+    .line 12
+    .line 13
+    move-result-object p0
+
+    .line 14
+    return-object p0
+
+    .line 15
+    :cond_0
+    const/4 p0, 0x0
+
+    .line 16
+    return-object p0
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+.end method
+
+.method public static final getSessionCountersOrNull(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/SessionCountersOuterClass$SessionCounters;
+    .locals 1
+    .param p0    # Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->hasSessionCounters()Z
+
+    .line 5
+    .line 6
+    .line 7
+    move-result v0
+
+    .line 8
+    if-eqz v0, :cond_0
+
+    .line 9
+    .line 10
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->getSessionCounters()Lgatewayprotocol/v1/SessionCountersOuterClass$SessionCounters;
+
+    .line 11
+    .line 12
+    .line 13
+    move-result-object p0
+
+    .line 14
+    return-object p0
+
+    .line 15
+    :cond_0
+    const/4 p0, 0x0
+
+    .line 16
+    return-object p0
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+.end method
+
+.method public static final getStaticDeviceInfoOrNull(Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;)Lgatewayprotocol/v1/StaticDeviceInfoOuterClass$StaticDeviceInfo;
+    .locals 1
+    .param p0    # Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;
+        .annotation build Lorg/jetbrains/annotations/NotNull;
+        .end annotation
+    .end param
+    .annotation build Lorg/jetbrains/annotations/Nullable;
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->hasStaticDeviceInfo()Z
+
+    .line 5
+    .line 6
+    .line 7
+    move-result v0
+
+    .line 8
+    if-eqz v0, :cond_0
+
+    .line 9
+    .line 10
+    invoke-interface {p0}, Lgatewayprotocol/v1/AdViewerRequestOuterClass$AdViewerRequestOrBuilder;->getStaticDeviceInfo()Lgatewayprotocol/v1/StaticDeviceInfoOuterClass$StaticDeviceInfo;
+
+    .line 11
+    .line 12
+    .line 13
+    move-result-object p0
+
+    .line 14
+    return-object p0
+
+    .line 15
+    :cond_0
+    const/4 p0, 0x0
+
+    .line 16
+    return-object p0
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+.end method

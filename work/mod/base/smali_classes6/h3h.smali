@@ -1,0 +1,172 @@
+.class public final Lh3h;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# instance fields
+.field public final a:Lcom/google/gson/Gson;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/gson/Gson;)V
+    .locals 0
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 5
+    .line 6
+    .line 7
+    iput-object p1, p0, Lh3h;->a:Lcom/google/gson/Gson;
+
+    .line 8
+    .line 9
+    return-void
+    .line 10
+    .line 11
+    .line 12
+    .line 13
+    .line 14
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+    .line 29
+    .line 30
+    .line 31
+    .line 32
+    .line 33
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/util/List;)Ljava/lang/String;
+    .locals 1
+
+    .line 1
+    new-instance v0, Lf3h;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Lf3h;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    invoke-virtual {v0}, Lhm70;->getType()Ljava/lang/reflect/Type;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object v0
+
+    .line 10
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 11
+    .line 12
+    .line 13
+    iget-object p0, p0, Lh3h;->a:Lcom/google/gson/Gson;
+
+    .line 14
+    .line 15
+    invoke-virtual {p0, p1, v0}, Lcom/google/gson/Gson;->toJson(Ljava/lang/Object;Ljava/lang/reflect/Type;)Ljava/lang/String;
+
+    .line 16
+    .line 17
+    .line 18
+    move-result-object p0
+
+    .line 19
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 20
+    .line 21
+    .line 22
+    return-object p0
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+    .line 29
+    .line 30
+    .line 31
+    .line 32
+    .line 33
+.end method
+
+.method public final b(Ljava/lang/String;)Ljava/util/List;
+    .locals 1
+
+    .line 1
+    new-instance v0, Lg3h;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Lg3h;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    invoke-virtual {v0}, Lhm70;->getType()Ljava/lang/reflect/Type;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object v0
+
+    .line 10
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 11
+    .line 12
+    .line 13
+    iget-object p0, p0, Lh3h;->a:Lcom/google/gson/Gson;
+
+    .line 14
+    .line 15
+    invoke-virtual {p0, p1, v0}, Lcom/google/gson/Gson;->fromJson(Ljava/lang/String;Ljava/lang/reflect/Type;)Ljava/lang/Object;
+
+    .line 16
+    .line 17
+    .line 18
+    move-result-object p0
+
+    .line 19
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 20
+    .line 21
+    .line 22
+    check-cast p0, Ljava/util/List;
+
+    .line 23
+    .line 24
+    return-object p0
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+    .line 29
+    .line 30
+    .line 31
+    .line 32
+    .line 33
+.end method

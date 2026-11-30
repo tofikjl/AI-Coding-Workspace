@@ -1,0 +1,184 @@
+.class public final Le5o;
+.super Lv4;
+.source "SourceFile"
+
+
+# instance fields
+.field public final synthetic p:B
+
+
+# direct methods
+.method public constructor <init>(B[B)V
+    .locals 1
+
+    .line 1
+    iput-byte p1, p0, Le5o;->p:B
+
+    .line 2
+    .line 3
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    const/4 p1, 0x1
+
+    .line 7
+    invoke-static {p1}, Lhl40;->f(I)Z
+
+    .line 8
+    .line 9
+    .line 10
+    move-result v0
+
+    .line 11
+    if-eqz v0, :cond_0
+
+    .line 12
+    .line 13
+    invoke-virtual {p0, p1, p2}, Lv4;->w(I[B)Ld5o;
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-object p1
+
+    .line 17
+    iput-object p1, p0, Lv4;->b:Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    const/4 p1, 0x0
+
+    .line 20
+    invoke-virtual {p0, p1, p2}, Lv4;->w(I[B)Ld5o;
+
+    .line 21
+    .line 22
+    .line 23
+    move-result-object p1
+
+    .line 24
+    iput-object p1, p0, Lv4;->o:Ljava/lang/Object;
+
+    .line 25
+    .line 26
+    return-void
+
+    .line 27
+    :cond_0
+    const-string p0, "Can not use ChaCha20Poly1305 in FIPS-mode."
+
+    .line 28
+    .line 29
+    invoke-static {p0}, Ltfb0;->u(Ljava/lang/String;)V
+
+    .line 30
+    .line 31
+    .line 32
+    const/4 p0, 0x0
+
+    .line 33
+    throw p0
+    .line 34
+    .line 35
+    .line 36
+    .line 37
+    .line 38
+    .line 39
+    .line 40
+    .line 41
+    .line 42
+    .line 43
+    .line 44
+    .line 45
+    .line 46
+    .line 47
+    .line 48
+    .line 49
+    .line 50
+.end method
+
+
+# virtual methods
+.method public final w(I[B)Ld5o;
+    .locals 1
+
+    .line 1
+    iget-byte p0, p0, Le5o;->p:B
+
+    .line 2
+    .line 3
+    packed-switch p0, :pswitch_data_0
+
+    .line 4
+    .line 5
+    .line 6
+    new-instance p0, Lc5o;
+
+    .line 7
+    .line 8
+    const/4 v0, 0x1
+
+    .line 9
+    invoke-direct {p0, p2, p1, v0}, Lc5o;-><init>([BIB)V
+
+    .line 10
+    .line 11
+    .line 12
+    return-object p0
+
+    .line 13
+    :pswitch_0
+    new-instance p0, Lc5o;
+
+    .line 14
+    .line 15
+    const/4 v0, 0x0
+
+    .line 16
+    invoke-direct {p0, p2, p1, v0}, Lc5o;-><init>([BIB)V
+
+    .line 17
+    .line 18
+    .line 19
+    return-object p0
+
+    .line 20
+    nop
+
+    .line 21
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+    .line 29
+    .line 30
+    .line 31
+    .line 32
+    .line 33
+    .line 34
+    .line 35
+    .line 36
+    .line 37
+    .line 38
+    .line 39
+    .line 40
+    .line 41
+    .line 42
+    .line 43
+    .line 44
+    .line 45
+    .line 46
+    .line 47
+    .line 48
+    .line 49
+    .line 50
+.end method

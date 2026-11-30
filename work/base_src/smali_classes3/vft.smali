@@ -1,0 +1,20 @@
+.class interface abstract Lvft;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# virtual methods
+.method public abstract a()Ljava/lang/String;
+    .annotation build Landroidx/annotation/NonNull;
+    .end annotation
+.end method
+
+.method public abstract b()Luld$b$baz;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end method
+
+.method public abstract getStream()Ljava/io/InputStream;
+    .annotation build Landroidx/annotation/Nullable;
+    .end annotation
+.end method

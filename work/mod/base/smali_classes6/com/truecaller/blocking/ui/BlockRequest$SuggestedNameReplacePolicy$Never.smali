@@ -1,0 +1,115 @@
+.class public final Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Never"
+.end annotation
+
+.annotation runtime Lkotlin/Metadata;
+    d1 = {
+        "\u0000\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0008\u00c6\u0002\u0018\u00002\u00020\u0001\u00a8\u0006\u0002"
+    }
+    d2 = {
+        "Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;",
+        "Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy;",
+        "blocking-ui"
+    }
+    k = 0x1
+    mv = {
+        0x2,
+        0x3,
+        0x0
+    }
+    xi = 0x30
+.end annotation
+
+
+# static fields
+.field public static final CREATOR:Landroid/os/Parcelable$Creator;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroid/os/Parcelable$Creator<",
+            "Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation build Lorg/jetbrains/annotations/NotNull;
+    .end annotation
+.end field
+
+.field public static final b:Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 1
+    new-instance v0, Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;->b:Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;
+
+    .line 7
+    .line 8
+    new-instance v0, Lcom/truecaller/blocking/ui/f;
+
+    .line 9
+    .line 10
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 11
+    .line 12
+    .line 13
+    sput-object v0, Lcom/truecaller/blocking/ui/BlockRequest$SuggestedNameReplacePolicy$Never;->CREATOR:Landroid/os/Parcelable$Creator;
+
+    .line 14
+    .line 15
+    return-void
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+.end method
+
+
+# virtual methods
+.method public final describeContents()I
+    .locals 0
+
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method public final writeToParcel(Landroid/os/Parcel;I)V
+    .locals 0
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 p0, 0x1
+
+    invoke-virtual {p1, p0}, Landroid/os/Parcel;->writeInt(I)V
+
+    return-void
+.end method

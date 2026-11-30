@@ -1,0 +1,49 @@
+.class public abstract Lcom/moloco/sdk/internal/publisher/nativead/ui/qux;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static final a:Litb;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 4
+
+    .line 1
+    new-instance v0, Litb;
+
+    .line 2
+    .line 3
+    const v1, 0x3cc4467a
+
+    .line 4
+    .line 5
+    .line 6
+    sget-object v2, Lcom/moloco/sdk/internal/publisher/nativead/ui/baz;->b:Lcom/moloco/sdk/internal/publisher/nativead/ui/baz;
+
+    .line 7
+    .line 8
+    const/4 v3, 0x0
+
+    .line 9
+    invoke-direct {v0, v1, v2, v3}, Litb;-><init>(ILjava/lang/Object;Z)V
+
+    .line 10
+    .line 11
+    .line 12
+    sput-object v0, Lcom/moloco/sdk/internal/publisher/nativead/ui/qux;->a:Litb;
+
+    .line 13
+    .line 14
+    return-void
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+.end method

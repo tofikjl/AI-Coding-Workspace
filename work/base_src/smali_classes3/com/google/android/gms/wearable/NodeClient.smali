@@ -1,0 +1,27 @@
+.class public abstract Lcom/google/android/gms/wearable/NodeClient;
+.super Lcom/google/android/gms/common/api/GoogleApi;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/google/android/gms/wearable/NodeClient$OnNodeMigratedListener;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/android/gms/common/api/GoogleApi<",
+        "Lcom/google/android/gms/wearable/Wearable$WearableOptions;",
+        ">;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract d(Ljava/lang/String;)Lcom/google/android/gms/tasks/Task;
+.end method
+
+.method public abstract e()Lcom/google/android/gms/tasks/Task;
+.end method
