@@ -1,0 +1,18 @@
+[02:50:28]   ref cert=ccb68c4625d304fd74e9ca8dc0a128668ccdec9e879ab8cd254483790332868b
+[02:50:28] 1/9 sites
+  site: work/mod/base/smali_classes7/com/truecaller/premium/data/component/InterstitialComponent.smali
+  site: work/mod/base/smali_classes7/com/truecaller/premium/ui/bottomsheet/model/AttributesDTO.smali
+[02:50:44] 2/9 patch
+[02:51:00]   already patched
+[02:51:15]   site clean
+[02:51:15] 3/9 splits
+[02:51:15]   splits ready
+[02:51:15] 4/9 clean dist
+[02:51:15] 5/9 build
+[02:51:44] 6/9 dex + arch
+[02:51:45] 7/9 sign + verify
+[02:51:52]   ok base.apk ccb68c4625d304fd74e9ca8dc0a128668ccdec9e879ab8cd254483790332868b
+[02:51:55]   ok split_0.apk ccb68c4625d304fd74e9ca8dc0a128668ccdec9e879ab8cd254483790332868b
+[02:51:56]   ok split_1.apk ccb68c4625d304fd74e9ca8dc0a128668ccdec9e879ab8cd254483790332868b
+[02:51:58]   ok split_2.apk ccb68c4625d304fd74e9ca8dc0a128668ccdec9e879ab8cd254483790332868b
+[02:51:58] 8/9 stage

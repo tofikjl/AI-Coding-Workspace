@@ -329,7 +329,7 @@
     .locals 0
 
     .line 1
-    iget-boolean p0, p0, Lcom/truecaller/premium/data/component/InterstitialComponent;->isPremium:Z
+    const/16 p0, 0x1
 
     .line 2
     .line 3

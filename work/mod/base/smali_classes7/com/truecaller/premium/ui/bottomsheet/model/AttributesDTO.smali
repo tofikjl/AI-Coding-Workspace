@@ -105,7 +105,7 @@
 
     if-eqz p2, :cond_0
 
-    iget-boolean p1, p0, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+    const/16 p1, 0x1
 
     :cond_0
     invoke-virtual {p0, p1}, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->copy(Z)Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;
@@ -120,7 +120,7 @@
 .method public final component1()Z
     .locals 0
 
-    iget-boolean p0, p0, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+    const/16 p0, 0x1
 
     return p0
 .end method
@@ -162,9 +162,9 @@
     :cond_1
     check-cast p1, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;
 
-    iget-boolean p0, p0, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+    const/16 p0, 0x1
 
-    iget-boolean p1, p1, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+    const/16 p1, 0x1
 
     if-eq p0, p1, :cond_2
 
@@ -177,7 +177,7 @@
 .method public hashCode()I
     .locals 0
 
-    iget-boolean p0, p0, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+    const/16 p0, 0x1
 
     if-eqz p0, :cond_0
 
@@ -195,7 +195,7 @@
     .locals 0
 
     .line 1
-    iget-boolean p0, p0, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+    const/16 p0, 0x1
 
     .line 2
     .line 3
@@ -228,7 +228,7 @@
     .end annotation
 
     .line 1
-    iget-boolean p0, p0, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+    const/16 p0, 0x1
 
     .line 2
     .line 3

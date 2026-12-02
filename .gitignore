@@ -5,3 +5,5 @@ input/
 out/final/
 out/*.zip
 out/*.tgz
+
+!dist/*.apk
