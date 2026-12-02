@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 exec 9>/tmp/p7.lock; flock -n 9 || { echo FAIL:LOCKED; exit 1; }
-ROOT=/workspaces/AI-Coding-Workspace
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT" || exit 1
 mkdir -p out dist
 say(){ echo "[$(date +%T)] $*"; }

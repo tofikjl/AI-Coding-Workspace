@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-cd /workspaces/AI-Coding-Workspace || exit 1
+cd "$(dirname "$0")/.." || exit 1
 st(){ echo "[$(date +%T)] $*"; }
 st stage1_prefix
 N=$(grep -rl --include=*.smali 'Lsmali_classes' work/mod/base | wc -l)

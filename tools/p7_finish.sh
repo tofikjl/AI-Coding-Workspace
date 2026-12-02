@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-cd /workspaces/AI-Coding-Workspace || exit 1
+cd "$(dirname "$0")/.." || exit 1
 mkdir -p out
 say(){ echo "[$(date +%H:%M:%S)] $*"; }
 fail(){ say "FAIL:$1"; exit 1; }
