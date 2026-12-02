@@ -1,0 +1,18 @@
+name: build
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y apktool apksigner zipalign xz-utils
+      - run: bash tools/p7_go.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: out/install/*.apk
+      - run: gh release upload v2 dist/base.apk dist/split_0.apk dist/split_1.apk dist/split_2.apk --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
