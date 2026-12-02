@@ -27844,6 +27844,8 @@
     .line 640
     .line 641
     sget-object v4, Lcom/truecaller/data/entity/PremiumLevel;->NONE:Lcom/truecaller/data/entity/PremiumLevel;
+    # GOLD_SITE
+    sget-object v4, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
 
     .line 642
     .line 643

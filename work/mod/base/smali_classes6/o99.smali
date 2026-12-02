@@ -2975,6 +2975,8 @@
     .line 259
     .line 260
     sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+    # GOLD_SITE
+    sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
 
     .line 261
     .line 262
@@ -2999,6 +3001,8 @@
     .line 270
     .line 271
     sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->REGULAR:Lcom/truecaller/data/entity/PremiumLevel;
+    # GOLD_SITE
+    sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
 
     .line 272
     .line 273
@@ -3007,6 +3011,8 @@
     .line 274
     :cond_9
     sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->NONE:Lcom/truecaller/data/entity/PremiumLevel;
+    # GOLD_SITE
+    sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
 
     .line 275
     .line 276

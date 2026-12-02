@@ -97,6 +97,8 @@
 
 .method public final onCreate()V
     .locals 3
+    :catch_g
+    :gdone
 
     .line 1
     iget-boolean v0, p0, Lcom/truecaller/TruecallerApp;->K:Z
