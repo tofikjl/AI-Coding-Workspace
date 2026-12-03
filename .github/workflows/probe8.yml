@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -sL -o a.zip https://github.com/ImranR98/apkeep/releases/latest/download/apkeep-x86_64-unknown-linux-gnu.zip
+          U=$(curl -s https://api.github.com/repos/ImranR98/apkeep/releases/latest | grep -oE 'https://[^"]+linux[^"]+\.zip' | head -n1)
+          echo "U=$U"
+          curl -sL -o a.zip "$U"; ls -l a.zip
           unzip -o a.zip >/dev/null; chmod +x apkeep
           ./apkeep -a com.truecaller -d google-play -o arch=arm -r . 2>&1 | tail -n 6
           ls -l *.apk *.xapk 2>/dev/null | head -n 10
