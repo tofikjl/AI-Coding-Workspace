@@ -2,8 +2,6 @@
 apkFileName: base.apk
 compressionType: false
 doNotCompress:
-- lib/armeabi-v7a/libgadget.config.so
-- lib/armeabi-v7a/libgadget.so
 - classes.dex
 - resources.arsc
 - META-INF/androidx.activity_activity-compose.version

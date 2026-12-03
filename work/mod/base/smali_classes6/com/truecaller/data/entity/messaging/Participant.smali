@@ -797,8 +797,6 @@
 
     :cond_3
     sget-object v2, Lcom/truecaller/data/entity/PremiumLevel;->NONE:Lcom/truecaller/data/entity/PremiumLevel;
-    # GOLD_SITE
-    sget-object v2, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
 
     :goto_1
     iput-object v2, p0, Lcom/truecaller/data/entity/messaging/Participant;->y:Lcom/truecaller/data/entity/PremiumLevel;
@@ -3628,8 +3626,6 @@
     .line 120
     :cond_0
     sget-object p2, Lcom/truecaller/data/entity/PremiumLevel;->NONE:Lcom/truecaller/data/entity/PremiumLevel;
-    # GOLD_SITE
-    sget-object p2, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
 
     .line 121
     .line 122
