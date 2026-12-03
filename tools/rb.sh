@@ -7,9 +7,9 @@ rm -rf nx wb; mkdir -p dist
 curl -sL -A "$UA" -o t.xapk "https://d.apkpure.com/b/XAPK/com.truecaller?version=latest"
 unzip -o t.xapk -d nx >/dev/null || { echo FAIL:UNZIP; exit 1; }
 python3 tools/rbver.py || echo "WARN:VER"
-apktool d -f nx/com.truecaller.apk -o wb >/tmp/d.log 2>&1 || { tail -20 /tmp/d.log; echo FAIL:DECODE; exit 1; }
-python3 tools/rbfix.py; python3 tools/rb_patch.py || echo "WARN:SITES"
-apktool b --use-aapt2 wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
+apktool d -f -r nx/com.truecaller.apk -o wb >/tmp/d.log 2>&1 || { tail -20 /tmp/d.log; echo FAIL:DECODE; exit 1; }
+python3 tools/rb_patch.py || echo "WARN:SITES"
+apktool b wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
 zipalign -f 4 dist/rb.raw.apk dist/rb.apk || exit 1
 apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 27 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true dist/rb.apk || exit 1
 GOT=$(apksigner verify --print-certs dist/rb.apk | grep -oE '[0-9a-f]{64}' | head -1)
