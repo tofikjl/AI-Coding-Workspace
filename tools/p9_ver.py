@@ -39,7 +39,7 @@ o=pool+u32(pool+4); done=0
 while o+8<=len(b):
     t=u16(o); sz=u32(o+4)
     if sz==0: break
-    if t==0x0002:
+    if t==0x0102:
         ast=u16(o+24); ac=u16(o+28)
         for k in range(ac):
             a=o+ast+20*k
