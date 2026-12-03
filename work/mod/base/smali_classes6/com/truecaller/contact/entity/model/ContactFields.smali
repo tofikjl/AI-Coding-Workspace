@@ -3325,37 +3325,10 @@
 .end method
 
 .method public final getPremiumLevel()Lcom/truecaller/data/entity/PremiumLevel;
-.locals 1
-    # PREM_TRUE
+    .locals 1
     sget-object v0, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
     return-object v0
-    .annotation build Lorg/jetbrains/annotations/Nullable;
-    .end annotation
 
-    .line 1
-    iget-object p0, p0, Lcom/truecaller/contact/entity/model/ContactFields;->premiumLevel:Lcom/truecaller/data/entity/PremiumLevel;
-
-    .line 2
-    .line 3
-    return-object p0
-    .line 4
-    .line 5
-    .line 6
-    .line 7
-    .line 8
-    .line 9
-    .line 10
-    .line 11
-    .line 12
-    .line 13
-    .line 14
-    .line 15
-    .line 16
-    .line 17
-    .line 18
-    .line 19
-    .line 20
-    .line 21
 .end method
 
 .method public final getPremiumScope()Lcom/truecaller/premium/data/PremiumScope;
