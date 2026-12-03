@@ -1,0 +1,12 @@
+name: probe12
+on: [workflow_dispatch, push]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          B="https://www.apkmirror.com/apk/true-software-scandinavia-ab/truecaller-caller-id-block/truecaller-spam-call-blocker-26-48-5-release"
+          curl -sL -A "$UA" -o r.html "$B/"
+          wc -c r.html
+          grep -oE 'href="[^"]*(android-apk-download|bundle-apk-download)[^"]*"' r.html | sort -u | head -n 10
