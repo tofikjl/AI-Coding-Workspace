@@ -42,7 +42,7 @@ while o+8<=len(b):
     if t==0x0102:
         ast=u16(o+24); ac=u16(o+28)
         for k in range(ac):
-            a=o+ast+20*k
+            a=o+16+ast+20*k
             if a+20>len(b): break
             ni=u32(a+4); rv=u32(a+8)
             if ni==ivc and not done:
