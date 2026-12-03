@@ -326,7 +326,10 @@
 .end method
 
 .method public final isPremium()Z
-    .locals 0
+.locals 1
+    # PREM_TRUE
+    const/4 v0, 0x1
+    return v0
 
     .line 1
     const/16 p0, 0x1
