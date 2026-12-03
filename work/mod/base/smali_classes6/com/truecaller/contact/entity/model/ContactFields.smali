@@ -3325,10 +3325,7 @@
 .end method
 
 .method public final getPremiumLevel()Lcom/truecaller/data/entity/PremiumLevel;
-.locals 1
-    # PREM_TRUE
-    sget-object v0, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
-    return-object v0
+    .locals 0
     .annotation build Lorg/jetbrains/annotations/Nullable;
     .end annotation
 
