@@ -1,0 +1,16 @@
+name: probe3
+on: [workflow_dispatch, push]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Linux; Android 14; Infinix X6532) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+          curl -sL -A "$UA" -o t.xapk "https://d.apkpure.com/b/XAPK/com.truecaller?version=latest"
+          ls -l t.xapk
+          unzip -o t.xapk -d nx >/dev/null
+          ls nx
+          echo "== ver =="
+          unzip -p nx/base.apk AndroidManifest.xml | strings -el | grep -m3 -E '^[0-9]+\.[0-9]+\.[0-9]+$'
+          echo "== abis =="
+          unzip -Z1 nx/base.apk | grep -E '^lib/' | cut -d/ -f2 | sort -u
