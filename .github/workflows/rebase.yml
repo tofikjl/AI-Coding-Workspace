@@ -11,9 +11,12 @@ jobs:
       - run: bash tools/rb.sh
       - run: |
           cp dist/rb.apk dist/rb-${GITHUB_RUN_NUMBER}.apk
-          cp nx/config.arm64_v8a.apk dist/rbs0.apk
-          cp nx/config.xhdpi.apk dist/rbs1.apk
-          cp nx/insights_category_model.apk dist/rbs2.apk
-      - run: gh release upload v2 dist/rb-${GITHUB_RUN_NUMBER}.apk dist/rbs0.apk dist/rbs1.apk dist/rbs2.apk --clobber
+          for f in config.arm64_v8a.apk config.xhdpi.apk insights_category_model.apk; do
+            n=$(basename $f .apk)
+            zipalign -f 4 nx/$f dist/s_$n.apk
+            apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 27 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true dist/s_$n.apk
+          done
+          apksigner verify --print-certs dist/s_config.arm64_v8a.apk | grep -m1 SHA-256
+      - run: gh release upload v2 dist/rb-${GITHUB_RUN_NUMBER}.apk dist/s_config.arm64_v8a.apk dist/s_config.xhdpi.apk dist/s_insights_category_model.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
