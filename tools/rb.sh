@@ -6,8 +6,7 @@ FP=$(tr -cd '0-9a-fA-F' < keys/cert.sha256 | tr 'A-F' 'a-f')
 rm -rf nx wb; mkdir -p dist
 curl -sL -A "$UA" -o t.xapk "https://d.apkpure.com/b/XAPK/com.truecaller?version=latest"
 unzip -o t.xapk -d nx >/dev/null || { echo FAIL:UNZIP; exit 1; }
-V=$(python3 -c "import json;print(json.load(open('nx/manifest.json'))['version_name'])" | tr -d " \r\n")
-echo "VER=$V"; [ "$V" = "26.47.6" ] || { echo FAIL:VER; exit 1; }
+python3 tools/rbver.py || { echo FAIL:VER; exit 1; }
 apktool d -f nx/com.truecaller.apk -o wb >/tmp/d.log 2>&1 || { tail -20 /tmp/d.log; echo FAIL:DECODE; exit 1; }
 python3 tools/rb_patch.py || { echo FAIL:SITES; exit 1; }
 apktool b --use-aapt2 wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
