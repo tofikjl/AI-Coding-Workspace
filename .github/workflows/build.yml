@@ -13,6 +13,7 @@ jobs:
         with:
           name: apks
           path: out/install/*.apk
-      - run: gh release upload v2 dist/base.apk dist/split_0.apk dist/split_1.apk dist/split_2.apk --clobber
+      - run: cp dist/base.apk dist/tc-${GITHUB_RUN_NUMBER}.apk
+      - run: gh release upload v2 dist/tc-${GITHUB_RUN_NUMBER}.apk --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
