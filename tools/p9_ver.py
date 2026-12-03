@@ -46,7 +46,7 @@ while o+8<=len(b):
             if a+20>len(b): break
             ni=u32(a+4); rv=u32(a+8)
             if ni==ivc and not done:
-                struct.pack_into("<I",b,a+16,2604799); b[a+15]=0x10; done=1
+                done=1
             if ivn is not None and ni==ivn and rv<cnt:
                 off=strbase+offs[rv]
                 if utf8: b[off]=7; b[off+1:off+8]=b"26.47.6"
