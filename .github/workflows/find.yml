@@ -1,0 +1,26 @@
+name: find
+on: [workflow_dispatch, push]
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y apktool
+      - run: |
+          mkdir -p s && curl -sL -o s/src.apkm https://github.com/tofikjl/AI-Coding-Workspace/releases/download/v2/src.apkm
+          unzip -o s/src.apkm -d x >/dev/null
+          B=$(ls -S x/*.apk | grep -v config | grep -v insights | head -n1)
+          apktool d -f -r "$B" -o w >/dev/null 2>&1
+          {
+            echo "VER: $(unzip -p "$B" AndroidManifest.xml | strings -el | grep -m1 -E '^[0-9]+\.[0-9]+\.[0-9]+$')"
+            for p in 'PremiumLevel;' 'isPremium' 'ProtectionLevel' 'SubscriptionStatus'; do
+              echo "== $p : $(grep -rl --include=*.smali "$p" w | wc -l) files"
+              grep -rn --include=*.smali "$p" w | head -n 5
+            done
+          } > f.txt
+          wc -l f.txt
+      - run: gh release upload v2 f.txt --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
