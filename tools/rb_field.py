@@ -11,6 +11,8 @@ print("MAXOK=%d" % len(maxok))
 n = 0
 for f in glob.glob("wb/smali*/**/*.smali", recursive=True):
     s = open(f, encoding="utf-8", errors="surrogateescape", newline="").read()
+    if not f.endswith("/ContactFields.smali"):
+        continue
     if "premiumLevel" not in s and "isPremium" not in s and "rotectionLevel" not in s:
         continue
     out = []; hit = 0
