@@ -1,0 +1,25 @@
+VER=26.48.5
+== PremiumLevel; 29
+w/smali_classes7/qws.smali:25331:    invoke-static {v9}, Lcom/truecaller/data/entity/PremiumLevel;->fromRemote(Ljava/lang/String;)Lcom/truecaller/data/entity/PremiumLevel;
+w/smali_classes7/qws.smali:25339:    invoke-virtual {v9}, Lcom/truecaller/data/entity/PremiumLevel;->getLevel()Ljava/lang/String;
+w/smali_classes7/qws.smali:25438:    sget-object v4, Lcom/truecaller/data/entity/PremiumLevel;->NONE:Lcom/truecaller/data/entity/PremiumLevel;
+w/smali_classes7/qws.smali:25442:    invoke-virtual {v4}, Lcom/truecaller/data/entity/PremiumLevel;->getLevel()Ljava/lang/String;
+w/smali_classes7/iwz.smali:672:.method public static C(ILcom/truecaller/data/entity/PremiumLevel;)I
+== isPremium 42
+w/smali_classes8/q9y.smali:1860:    const-string v2, "PremiumSettingsState(isPremium="
+w/smali_classes8/ywm.smali:1056:    const-string v2, "HandleSpamCallOptionUiState(isPremium="
+w/smali_classes8/pp.smali:226:    const-string v2, "GetVerified(isPremium="
+w/smali_classes8/nca.smali:2501:    const-string v1, ", isPremiumUser="
+w/smali_classes8/i2.smali:27:    const-string v0, "{\"type\":\"record\",\"name\":\"AboutWidget\",\"namespace\":\"com.truecaller.tracking.events\",\"fields\":[{\"name\":\"isShown\",\"type\":\"boolean\",\"default\":false},{\"name\":\"isPremiumRequired\",\"type\":\"boolean\",\"default\":false}]}"
+== ProtectionLevel 78
+w/smali_classes8/k790.smali:136:    const-string p0, "NavigateToProtectionLevel"
+w/smali_classes8/oj6.smali:368:    const-string v6, "SetProtectionLevelOff"
+w/smali_classes8/oj6.smali:412:    const-string v6, "SetProtectionLevelBasic"
+w/smali_classes8/oj6.smali:456:    const-string v6, "SetProtectionLevelMax"
+w/smali_classes8/b33.smali:40:    const-string v0, "{\"type\":\"record\",\"name\":\"AppOnboardingProtectionLevel\",\"namespace\":\"com.truecaller.tracking.events\",\"fields\":[{\"name\":\"commonHeader\",\"type\":[\"null\",{\"type\":\"record\",\"name\":\"CommonHeader\",\"fields\":[{\"name\":\"timestamp\",\"type\":\"long\"},{\"name\":\"eventId\",\"type\":\"string\"},{\"name\":\"app\",\"type\":[\"null\",{\"type\":\"record\",\"name\":\"App\",\"fields\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"},{\"name\":\"buildName\",\"type\":\"string\"},{\"name\":\"storeVersion\",\"type\":[\"null\",\"string\"],\"default\":null}]}],\"default\":null},{\"name\":\"user\",\"type\":[\"null\",{\"type\":\"record\",\"name\":\"User\",\"fields\":[{\"name\":\"registerId\",\"type\":\"string\"},{\"name\":\"countryCode\",\"type\":\"string\"}]}],\"default\":null},{\"name\":\"os\",\"type\":[\"null\",{\"type\":\"record\",\"name\":\"OS\",\"fields\":[{\"name\":\"name\",\"type\":\"string\"},{\"name\":\"version\",\"type\":\"string\"}]}],\"default\":null}]}],\"default\":null},{\"name\":\"clientHeaderV2\",\"type\":[\"null\",{\"type\":\"record\",\"name\":\"ClientHeaderV2\",\"fields\":[{\"name\":\"sequenceNumber\",\"type\":\"long\"},{\"name\":\"timestamp\",\"type\":\"long\"},{\"name\":\"clientId\",\"type\":\"string\"},{\"name\":\"app\",\"type\":\"App\"},{\"name\":\"connection\",\"type\":\"string\"},{\"name\":\"operator\",\"type\":\"string\"},{\"name\":\"webHeader\",\"type\":[\"null\",{\"type\":\"record\",\"name\":\"WebHeader\",\"fields\":[{\"name\":\"userAgent\",\"type\":\"string\"}]}],\"default\":null},{\"name\":\"timeZoneOffset\",\"type\":[\"null\",\"int\"],\"default\":null},{\"name\":\"timestampSource\",\"type\":[\"null\",\"string\"],\"default\":null}]}],\"default\":null},{\"name\":\"defaultProtectionLevel\",\"type\":\"string\"},{\"name\":\"fromValue\",\"type\":\"string\"},{\"name\":\"toValue\",\"type\":[\"null\",\"string\"],\"default\":null},{\"name\":\"clickedContinue\",\"type\":\"boolean\"},{\"name\":\"context\",\"type\":[\"null\",\"string\"],\"default\":null}],\"bu\":\"user_growth\"}"
+== SubscriptionStatus 29
+w/smali_classes7/cgm.smali:25:.field public j:Lcom/truecaller/premium/data/SubscriptionStatusReason;
+w/smali_classes7/cgm.smali:1269:    iget-object v0, p0, Lcgm;->j:Lcom/truecaller/premium/data/SubscriptionStatusReason;
+w/smali_classes7/cgm.smali:1297:    invoke-virtual {v0}, Loby;->b()Lcom/truecaller/premium/data/SubscriptionStatusReason;
+w/smali_classes7/mby.smali:13:.field public final synthetic D:Lcom/truecaller/premium/PremiumSubscriptionStatusNotificationWorker;
+w/smali_classes7/mby.smali:17:.field public v:Lcom/truecaller/premium/data/SubscriptionStatusReason;
