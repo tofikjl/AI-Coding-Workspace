@@ -14,6 +14,7 @@ python3 tools/rb_patch.py || { echo FAIL:SITES; exit 1; }
 python3 tools/rb_ent.py || { echo FAIL:ENT; exit 1; };
 { echo "## NONE"; grep -rl --include=*.smali "PremiumLevel;->NONE" wb/smali* | head -40; echo "## FIELD"; grep -rn --include=*.smali "premiumLevel:" wb/smali* | head -40; echo "## BASIC"; grep -rn --include=*.smali "PrivateProtectionLevel;->BASIC" wb/smali* | head -20; echo "## GET"; grep -rn --include=*.smali "getPremiumLevel" wb/smali* | head -20; } > probe.txt 2>&1; { echo "## IPUT"; grep -rn --include=*.smali "iput-object.*premiumLevel" wb/smali* | head -8 | cat -A; echo "## CNT"; grep -rc --include=*.smali "iput-object.*premiumLevel" wb/smali* | grep -v ":0$" | head; } >> probe.txt 2>&1; gh release upload v2 probe.txt --clobber >/dev/null 2>&1 || true; echo "PROBE=$(wc -l < probe.txt)";
 python3 tools/rb_field.py || { echo FAIL:FLD; exit 1; };
+python3 tools/rb_read.py;
 apktool b wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
 zipalign -f 4 dist/rb.raw.apk dist/rb.apk || exit 1
 apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 27 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true dist/rb.apk || exit 1
