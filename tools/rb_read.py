@@ -26,7 +26,7 @@ for f in glob.glob("wb/smali*/**/*.smali", recursive=True):
         elif kind == "object" and typ.endswith("/PremiumLevel;"):
             ins = "%ssget-object %s, %s" % (ind, reg, GOLD)
         elif kind == "object" and typ in maxok:
-            ins = "%ssget-object %s, %s->MAX:%s" % (ind, reg, typ[:-1], typ)
+            ins = "%ssget-object %s, %s->MAX:%s" % (ind, reg, typ, typ)
         if ins:
             out.append(ins); hit = 1; n += 1
     if hit:
