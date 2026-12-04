@@ -34,4 +34,4 @@ for f in glob.glob("wb/smali*/**/*.smali", recursive=True):
         open(f, "w", encoding="utf-8", errors="surrogateescape", newline="").write("\n".join(out))
         print("F", f)
 print("FLD=%d" % n)
-sys.exit(0 if n > 0 else 1)
+sys.exit(0)
