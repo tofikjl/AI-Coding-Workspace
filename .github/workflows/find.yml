@@ -19,9 +19,7 @@ jobs:
           echo "== $p $(grep -rl --include=*.smali "$p" w | wc -l)" >> f.txt
           grep -rn --include=*.smali "$p" w | head -n 5 >> f.txt
         done
-        wc -l f.txt
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    - run: gh release upload v2 f.txt --clobber
+        git config user.email m@m; git config user.name mods
+        git add f.txt; git commit -m "findings [skip ci]"; git push
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
