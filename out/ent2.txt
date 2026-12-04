@@ -1,0 +1,27 @@
+A
+work/mod/base/smali_classes7/com/truecaller/premium/data/component/InterstitialComponent.smali:129:    iput-boolean p3, p0, Lcom/truecaller/premium/data/component/InterstitialComponent;->isPremium:Z
+work/mod/base/smali_classes7/com/truecaller/premium/ui/bottomsheet/model/AttributesDTO.smali:64:    iput-boolean p1, p0, Lcom/truecaller/premium/ui/bottomsheet/model/AttributesDTO;->isPremium:Z
+B
+work/mod/base/smali_classes9/kk40.smali:18151:    sget-object v0, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes9/kk40.smali:18153:    sget-object v0, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes9/kk40.smali:18243:    sget-object v0, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes7/lls.smali:27848:    sget-object v4, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/Contact.smali:277:    sget-object v0, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/Contact.smali:435:    sget-object v3, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/Contact.smali:6179:    sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/Contact.smali:6181:    sget-object v1, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/Contact.smali:7371:    sget-object v1, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/PremiumLevel.smali:64:    sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/PremiumLevel.smali:152:    sput-object v0, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/messaging/Participant.smali:801:    sget-object v2, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/data/entity/messaging/Participant.smali:3632:    sget-object p2, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/callerid/window/CallerIdPopupQaActivity.smali:2427:    sget-object v1, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/callerid/window/CallerIdPopupQaActivity.smali:2464:    sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/com/truecaller/callerid/window/CallerIdPopupQaActivity.smali:2466:    sget-object v1, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/o99.smali:2977:    sget-object v1, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/o99.smali:2979:    sget-object v1, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/o99.smali:3005:    sget-object v1, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali_classes6/o99.smali:3015:    sget-object v1, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali/pg50.smali:19435:    sget-object v0, Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali/pg50.smali:19437:    sget-object v0, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;
+work/mod/base/smali/pg50.smali:19507:    sget-object v0, Lsmali_classes6/com/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;

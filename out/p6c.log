@@ -1,8 +1,0 @@
-[01:52:58] 1/8 sites
-  site: work/mod/base/smali_classes7/com/truecaller/premium/data/component/InterstitialComponent.smali
-  site: work/mod/base/smali_classes7/com/truecaller/premium/ui/bottomsheet/model/AttributesDTO.smali
-[01:53:51] 2/8 patch
-  patched 0  work/mod/base/smali_classes7/com/truecaller/premium/data/component/InterstitialComponent.smali
-  patched 0  work/mod/base/smali_classes7/com/truecaller/premium/ui/bottomsheet/model/AttributesDTO.smali
-  TOTAL=0
-[01:53:52] FAIL:PATCH_FAIL

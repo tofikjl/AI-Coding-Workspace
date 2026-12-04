@@ -3,7 +3,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 FP=$(tr -cd '0-9a-fA-F' < keys/cert.sha256 | tr 'A-F' 'a-f')
 rm -rf src nx wb; mkdir -p src dist
-curl -sL -o src/src.apkm https://github.com/tofikjl/AI-Coding-Workspace/releases/download/v2/src.apkm || { echo FAIL:SRC; exit 1; }
+gh release download v2 -p src.apkm -D src --clobber || { echo FAIL:SRC; exit 1; }
 unzip -o src/src.apkm -d nx >/dev/null || { echo FAIL:UNZIP; exit 1; }
 BASE=$(python3 tools/rbpick.py) || { echo FAIL:NOBASE; exit 1; }
 echo "BASE=$BASE"
