@@ -1,5 +1,5 @@
 import glob, os, re, sys
-IP = re.compile(r"^(\s+)iput-(object|boolean) (v\d+), p0, (L[^;]+;)->([^:\s]+):(L[^;]+;|Z)$")
+IP = re.compile(r"^\s+iput-(object|boolean) (v\d+), p0, (L[^;]+;)->([^:\s]+):(L[^;]+;|Z)$")
 GOLD = "Lcom/truecaller/data/entity/PremiumLevel;->GOLD:Lcom/truecaller/data/entity/PremiumLevel;"
 maxok = set()
 for e in glob.glob("wb/smali*/**/PrivateProtectionLevel.smali", recursive=True):
@@ -15,9 +15,11 @@ for f in glob.glob("wb/smali*/**/*.smali", recursive=True):
         continue
     out = []; hit = 0
     for ln in s.split("\n"):
-        m = IP.match(ln)
+        t = ln.rstrip("\r")
+        m = IP.match(t)
         if m:
-            ind, kind, reg, cls, name, typ = m.groups()
+            kind, reg, cls, name, typ = m.groups()
+            ind = t[:len(t) - len(t.lstrip())]
             ins = None
             if kind == "object" and typ.endswith("/PremiumLevel;"):
                 ins = "%ssget-object %s, %s" % (ind, reg, GOLD)
