@@ -9,7 +9,7 @@ BASE=$(python3 tools/rbpick.py) || { echo FAIL:NOBASE; exit 1; }
 echo "BASE=$BASE"
 unzip -p "$BASE" AndroidManifest.xml | strings -el | grep -m1 -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^/VER=/'
 apktool d -f "$BASE" -o wb >/tmp/d.log 2>&1 || { tail -20 /tmp/d.log; echo FAIL:DECODE; exit 1; }
-python3 tools/rbfix.py wb || { echo FAIL:RBFIX; exit 1; }; echo "DOLLAR=$(find wb/res -name '$*' -type f | wc -l)"; python3 tools/rb_patch.py || { echo FAIL:SITES; exit 1; }
+python3 tools/rbfix.py wb || { echo FAIL:RBFIX; exit 1; }; echo "DOLLAR=$(find wb/res -name '$*' -type f | wc -l)"; python3 tools/rbpriv.py wb || { echo FAIL:PRIV; exit 1; }; python3 tools/rb_patch.py || { echo FAIL:SITES; exit 1; }
 apktool b --use-aapt2 wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
 zipalign -f 4 dist/rb.raw.apk dist/rb.apk || exit 1
 apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 27 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true dist/rb.apk || exit 1
