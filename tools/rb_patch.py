@@ -1,19 +1,22 @@
-import glob,re,sys
+import glob,sys
 D="Lcom/truecaller/data/entity/PremiumLevel;"
 F=D+"->GOLD:"+D
-pat=re.compile(r"^\s*(?:i|s)get-object\s+([vp]\d+),")
+sig="fromRemote(Ljava/lang/String;)"+D
 n=0
-fs=set(glob.glob("wb/smali*/**/*.smali",recursive=True))|set(glob.glob("wb/smali/**/*.smali",recursive=True))
-for f in fs:
+for f in glob.glob("wb/smali*/**/*.smali",recursive=True):
     s=open(f,encoding="utf-8",errors="surrogateescape",newline="").read()
-    if "PremiumLevel;" not in s or "RB_GOLD" in s: continue
-    out=[];h=0
-    for ln in s.split("\n"):
-        out.append(ln)
-        m=pat.match(ln.rstrip("\r"))
-        if m and ln.rstrip("\r").endswith(D):
-            out.append("    # RB_GOLD"); out.append("    sget-object %s, %s"%(m.group(1),F)); h+=1
-    if h:
-        open(f,"w",encoding="utf-8",errors="surrogateescape",newline="").write("\n".join(out)); n+=h; print("P",f,h)
+    if sig not in s: continue
+    L=s.split("\n"); out=[]; i=0; hit=0
+    while i<len(L):
+        ln=L[i]
+        if ln.startswith(".method") and sig in ln:
+            out.append(ln); j=i+1
+            while j<len(L) and not (L[j].lstrip().startswith(".locals") or L[j].lstrip().startswith(".registers")): out.append(L[j]); j+=1
+            k=j
+            while k<len(L) and not L[k].startswith(".end method"): k+=1
+            out+=["    .locals 1","    # RB_GOLD","    sget-object v0, %s"%F,"    return-object v0","",".end method"]
+            hit=1; n+=1; i=k+1; continue
+        out.append(ln); i+=1
+    if hit: open(f,"w",encoding="utf-8",errors="surrogateescape",newline="").write("\n".join(out)); print("P",f)
 print("SITES=%d"%n)
 sys.exit(0 if n>0 else 1)
