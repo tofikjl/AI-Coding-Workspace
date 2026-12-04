@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y apktool apksigner zipalign zip
       - run: bash tools/rb2.sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           mkdir -p pk
           cp dist/rb.apk pk/base.apk
