@@ -7,15 +7,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y apktool apksigner zipalign
+      - run: sudo apt-get update && sudo apt-get install -y apktool apksigner zipalign zip
       - run: bash tools/rb2.sh
       - run: |
-          cp dist/rb.apk dist/rb-${GITHUB_RUN_NUMBER}.apk
-          for f in nx/*.apk; do
-            n=$(basename $f .apk)
-            zipalign -f 4 $f dist/s_$n.apk
-            apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 27 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true dist/s_$n.apk
+          mkdir -p pk
+          cp dist/rb.apk pk/base.apk
+          for f in nx/split_*.apk; do
+            n=$(basename $f)
+            zipalign -f 4 $f pk/$n
+            apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 26 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true pk/$n
           done
-      - run: gh release upload v2 dist/rb-${GITHUB_RUN_NUMBER}.apk dist/s_*.apk --clobber
+          cp nx/info.json nx/icon.png pk/ 2>/dev/null || true
+          cd pk && zip -q -r ../dist/tc-${GITHUB_RUN_NUMBER}.apkm . && cd ..
+          ls -l dist/tc-${GITHUB_RUN_NUMBER}.apkm
+      - run: gh release upload v2 dist/tc-${GITHUB_RUN_NUMBER}.apkm --clobber
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
