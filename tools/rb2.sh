@@ -16,7 +16,8 @@ python3 tools/rb_ent.py || { echo FAIL:ENT; exit 1; };
 python3 tools/rb_field.py || { echo FAIL:FLD; exit 1; };
 python3 tools/rb_read.py;
 python3 tools/rb_gadget.py || echo FAIL:GADGET;
-{ echo "## MAN"; unzip -p "$BASE" AndroidManifest.xml | strings -el | grep -iE "truecaller|application" | head -25; echo "## ENL"; unzip -p "$BASE" AndroidManifest.xml | strings -el | grep -c extractNativeLibs; } >> g.txt 2>&1; gh release upload v2 g.txt --clobber >/dev/null 2>&1 || true
+{ echo "## MAN"; unzip -p "$BASE" AndroidManifest.xml | strings -el | grep -iE "truecaller|application" | head -25; echo "## APP" >> g.txt; unzip -p "$BASE" AndroidManifest.xml | strings -el | grep -iE "truecallerapp|\.app\.|Application$" | head -20 >> g.txt 2>&1; gh release upload v2 g.txt --clobber >/dev/null 2>&1 || true
+echo "## ENL"; unzip -p "$BASE" AndroidManifest.xml | strings -el | grep -c extractNativeLibs; } >> g.txt 2>&1; gh release upload v2 g.txt --clobber >/dev/null 2>&1 || true
 apktool b wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
 python3 tools/rb_store.py; gh release upload v2 g.txt --clobber >/dev/null 2>&1 || true
 zipalign -f -p 4 dist/rb.raw.apk dist/rb.apk || exit 1
