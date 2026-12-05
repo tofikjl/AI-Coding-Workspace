@@ -18,6 +18,8 @@ python3 tools/rb_read.py;
 python3 tools/rb_gadget.py || echo FAIL:GADGET;
 apktool b wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
 python3 tools/rb_zip.py dist/rb.raw.apk dist/rb.z.apk && mv -f dist/rb.z.apk dist/rb.raw.apk; echo "STORED=$(unzip -v dist/rb.raw.apk | grep libgadget | grep -c Stored)";
+( cd wb && zip -0 -X ../dist/rb.raw.apk lib/armeabi-v7a/libgadget.so lib/armeabi-v7a/libgadget.config.so lib/armeabi-v7a/libgadget.js >/dev/null 2>&1 )
+echo "STORED=$(unzip -lv dist/rb.raw.apk | grep -c Stored)"
 zipalign -f -p 4 dist/rb.raw.apk dist/rb.apk || exit 1
 apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 27 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true dist/rb.apk || exit 1
 GOT=$(apksigner verify --print-certs dist/rb.apk | grep -oE '[0-9a-f]{64}' | head -1)
