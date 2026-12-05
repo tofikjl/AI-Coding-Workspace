@@ -8,3 +8,4 @@ out/*.tgz
 
 !dist/*.apk
 dist/
+*.apkm

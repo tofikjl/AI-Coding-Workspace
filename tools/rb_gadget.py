@@ -4,12 +4,12 @@ L=dirs[0] if dirs else "wb/lib/armeabi-v7a"
 os.makedirs(L, exist_ok=True)
 SO=L+"/libgadget.so"
 try:
-    d=urllib.request.urlopen("https://github.com/frida/frida/releases/download/16.5.9/frida-gadget-16.5.9-android-arm.so.xz", timeout=180).read()
+    d=urllib.request.urlopen("https://github.com/frida/frida/releases/download/17.2.14/frida-gadget-17.2.14-android-arm.so.xz", timeout=180).read()
     open(SO,"wb").write(lzma.decompress(d))
 except Exception as e:
     open("g.txt","w").write("FAIL %r\n"%e); print("FAIL:SO"); sys.exit(1)
 open("g.txt","w").write("OK size=%d\n"%os.path.getsize(SO))
-open(L+"/libgadget.config.so","w").write('{"interaction":{"type":"listen","address":"127.0.0.1","port":27042},"runtime":"qjs","log":{"level":"info"}}')
+open(L+"/libgadget.config.so","w").write('{"interaction":{"type":"listen","address":"127.0.0.1","port":27042,"on_load":"resume"},"runtime":"qjs","log":{"level":"info"}}')
 open(L+"/libgadget.js","w").write(r'''var P="/sdcard/Download/tcx.txt";
 function w(t){try{var f=new File(P,"a");f.write(t+"\n");f.flush();f.close();}catch(e){}}
 w("== gadget loaded");
