@@ -37,9 +37,18 @@ app=glob.glob("wb/smali*/**/TruecallerApp.smali", recursive=True)
 if not app: print("FAIL:APP"); sys.exit(1)
 f=app[0]; s=open(f, encoding="utf-8", errors="surrogateescape", newline="").read()
 L2=s.split("\n"); out=[]; i=0; done=0
+meths=["onCreate(Landroid/os/Bundle;)V","attachBaseContext(Landroid/content/Context;)V","onCreate()V","onStart()V"]
+chosen=None
+for _m in meths:
+    if any(l.startswith(".method") and _m in l for l in L2):
+        chosen=_m; break
+if not chosen:
+    open("g.txt","a").write("NOMETH "+f+"\n"+"\n".join([l for l in L2 if l.startswith(".method")])[:2000]+"\n")
+    subprocess.run("gh release upload v2 g.txt --clobber", shell=True)
+    print("FAIL:HOOK"); sys.exit(1)
 while i < len(L2):
     ln=L2[i]; out.append(ln)
-    if not done and ln.startswith(".method") and "onCreate(Landroid/os/Bundle;)V" in ln:
+    if not done and ln.startswith(".method") and chosen in ln:
         j=i+1
         while j < len(L2) and not re.match(r"\s*\.(locals|registers) ", L2[j]):
             out.append(L2[j]); j+=1
