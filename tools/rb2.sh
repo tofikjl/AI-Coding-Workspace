@@ -17,7 +17,7 @@ python3 tools/rb_field.py || { echo FAIL:FLD; exit 1; };
 python3 tools/rb_read.py;
 python3 tools/rb_gadget.py || echo FAIL:GADGET;
 apktool b wb -o dist/rb.raw.apk >/tmp/b.log 2>&1 || { tail -30 /tmp/b.log; echo FAIL:BUILD; exit 1; }
-zipalign -f 4 dist/rb.raw.apk dist/rb.apk || exit 1
+zipalign -f -p 4 dist/rb.raw.apk dist/rb.apk || exit 1
 apksigner sign --ks keys/mods.jks --ks-pass pass:mods123 --ks-key-alias mods --min-sdk-version 27 --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true dist/rb.apk || exit 1
 GOT=$(apksigner verify --print-certs dist/rb.apk | grep -oE '[0-9a-f]{64}' | head -1)
 echo "GOT=$GOT"; [ "$GOT" = "$FP" ] || { echo FAIL:CERT; exit 1; }

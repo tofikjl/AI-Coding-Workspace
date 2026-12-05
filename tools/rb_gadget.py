@@ -21,7 +21,7 @@ Java.perform(function(){try{var PL=Java.use("com.truecaller.data.entity.PremiumL
 y="wb/apktool.yml"; t=open(y).read()
 dash="- "
 m=re.search(r"doNotCompress:[ \t]*\n([ \t]*)- ", t)
-if m: dash=m.group(1)+"- "
+dash="- "
 for fn in ("libgadget.so","libgadget.config.so","libgadget.js"):
     if ("lib/armeabi-v7a/"+fn) in t: continue
     k=dash+"lib/armeabi-v7a/"+fn
