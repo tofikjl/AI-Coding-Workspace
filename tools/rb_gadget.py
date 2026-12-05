@@ -13,19 +13,11 @@ except Exception as e:
     print("FAIL:SO"); sys.exit(1)
 open("g.txt","w").write("OK dir=%s size=%d dirs=%r\n" % (L, os.path.getsize(SO), dirs))
 open(L+"/libgadget.config.so","w").write('{"interaction":{"type":"script","path":"libgadget.js","on_change":"reload"},"runtime":"qjs","log":{"level":"info"}}')
-open(L+"/libgadget.js","w").write(r'''var P="/sdcard/Android/data/com.truecaller/files/tcx.txt";
+open(L+"/libgadget.js","w").write(r"""var P="/sdcard/Download/tcx.txt";
 function w(t){try{var f=new File(P,"a");f.write(t+"\n");f.flush();f.close();}catch(e){}}
-function boot(){
-  try{ var AT=Java.use("android.app.ActivityThread"); var a=AT.currentApplication(); P=a.getExternalFilesDir(null).getAbsolutePath()+"/tcx.txt"; }catch(e){}
-  w("== boot");
-  try{ var PL=Java.use("com.truecaller.data.entity.PremiumLevel"); w("enum ok");
-    var G=PL.GOLD.value;
-    PL.fromRemote.overload("java.lang.String").implementation=function(s){ return G; };
-    w("hook fromRemote");
-  }catch(e){ w("err "+e); }
-}
-Java.perform(boot);
-''')
+w("== gadget loaded");
+Java.perform(function(){try{var PL=Java.use("com.truecaller.data.entity.PremiumLevel");w("enum ok");var G=PL.GOLD.value;PL.fromRemote.overload("java.lang.String").implementation=function(s){return G;};w("hooked fromRemote");}catch(e){w("err "+e);}});
+""")
 y="wb/apktool.yml"; t=open(y).read()
 dash="- "
 m=re.search(r"doNotCompress:[ \t]*\n([ \t]*)- ", t)
