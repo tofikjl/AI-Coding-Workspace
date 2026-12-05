@@ -27,12 +27,18 @@ function boot(){
 Java.perform(boot);
 ''')
 y="wb/apktool.yml"; t=open(y).read()
-for f in ("libgadget.so","libgadget.config.so","libgadget.js"):
-    k="- lib/armeabi-v7a/"+f
-    if k in t: continue
-    if "doNotCompress:" in t: t=re.sub(r"(doNotCompress:)", r"\1\n  "+k, t, count=1)
-    else: t+="\ndoNotCompress:\n  "+k+"\n"
+dash="- "
+m=re.search(r"doNotCompress:[ \t]*\n([ \t]*)- ", t)
+if m: dash=m.group(1)+"- "
+for fn in ("libgadget.so","libgadget.config.so","libgadget.js"):
+    if ("lib/armeabi-v7a/"+fn) in t: continue
+    k=dash+"lib/armeabi-v7a/"+fn
+    if "doNotCompress:" in t:
+        t=re.sub(r"(doNotCompress:[ \t]*\n)", lambda mm: mm.group(1)+k+"\n", t, count=1)
+    else:
+        t=t.rstrip("\n")+"\ndoNotCompress:\n"+k+"\n"
 open(y,"w").write(t)
+open("g.txt","a").write("YML "+dash+"\n"+t[t.index("doNotCompress"):][:260]+"\n")
 app=glob.glob("wb/smali*/**/TruecallerApp.smali", recursive=True)
 if not app: print("FAIL:APP"); sys.exit(1)
 f=app[0]; s=open(f, encoding="utf-8", errors="surrogateescape", newline="").read()
