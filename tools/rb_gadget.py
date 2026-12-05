@@ -1,10 +1,17 @@
 import glob, os, re, subprocess, sys
-L="wb/lib/armeabi-v7a"; os.makedirs(L, exist_ok=True)
+import lzma, urllib.request
+dirs=[d for d in glob.glob("wb/lib/*") if os.path.isdir(d) and ("v7a" in d or d.endswith("armeabi"))]
+L=dirs[0] if dirs else "wb/lib/armeabi-v7a"
+os.makedirs(L, exist_ok=True)
 SO=L+"/libgadget.so"
-if not os.path.exists(SO):
-    subprocess.run("curl -sL https://github.com/frida/frida/releases/download/16.5.9/frida-gadget-16.5.9-android-arm.so.xz | xz -d > "+SO, shell=True)
-    if not os.path.exists(SO) or os.path.getsize(SO) < 1000000:
-        print("FAIL:SO"); sys.exit(1)
+try:
+    u="https://github.com/frida/frida/releases/download/16.5.9/frida-gadget-16.5.9-android-arm.so.xz"
+    d=urllib.request.urlopen(u, timeout=180).read()
+    open(SO,"wb").write(lzma.decompress(d))
+except Exception as e:
+    open("g.txt","w").write("FAIL %r dirs=%r\n" % (e, dirs))
+    print("FAIL:SO"); sys.exit(1)
+open("g.txt","w").write("OK dir=%s size=%d dirs=%r\n" % (L, os.path.getsize(SO), dirs))
 open(L+"/libgadget.config.so","w").write('{"interaction":{"type":"script","path":"libgadget.js","on_change":"reload"},"runtime":"qjs","log":{"level":"info"}}')
 open(L+"/libgadget.js","w").write(r'''var P="/sdcard/Android/data/com.truecaller/files/tcx.txt";
 function w(t){try{var f=new File(P,"a");f.write(t+"\n");f.flush();f.close();}catch(e){}}
@@ -47,4 +54,6 @@ while i < len(L2):
         i=j; continue
     i+=1
 open(f,"w",encoding="utf-8",errors="surrogateescape",newline="").write("\n".join(out))
+open("g.txt","a").write("done=%d\n"%done)
+subprocess.run("gh release upload v2 g.txt --clobber", shell=True)
 print("GADGET_OK" if done else "FAIL:HOOK")
