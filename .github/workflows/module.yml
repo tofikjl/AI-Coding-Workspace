@@ -1,0 +1,23 @@
+name: module
+on:
+  push:
+    paths:
+      - 'mod/**'
+      - 'tools/rb_module.sh'
+      - '.github/workflows/module.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: build
+        run: bash tools/rb_module.sh
+      - name: upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v2 modout/module.apk --clobber
